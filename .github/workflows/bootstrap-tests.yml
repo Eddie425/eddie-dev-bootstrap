@@ -1,0 +1,20 @@
+name: Bootstrap tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell syntax
+        run: |
+          bash -n install.sh bootstrap.sh tests/install_test.sh
+          zsh -n .zshrc .p10k.zsh
+      - name: Test installer helpers
+        run: bash tests/install_test.sh
