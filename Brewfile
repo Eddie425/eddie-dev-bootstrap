@@ -1,5 +1,6 @@
 brew "fzf"
 brew "git"
+brew "gh"
 brew "wget"
 brew "zoxide"
 
